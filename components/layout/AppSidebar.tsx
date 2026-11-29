@@ -38,7 +38,7 @@ export default function AppSidebar({
   const { user, isLoaded } = useUser();
 
   const handleSignOut = async () => {
-    await signOut({ redirectUrl: "/sign-in" });
+    await signOut({ redirectUrl: "/" });
   };
 
   return (
@@ -84,10 +84,7 @@ export default function AppSidebar({
                 <UserButton />
               </div>
             ) : isLoaded ? (
-              <Link
-                href="https://willing-chipmunk-571.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3000%2Fsocial-share"
-                className="btn btn-primary btn-sm"
-              >
+              <Link href="/sign-in" className="btn btn-primary btn-sm">
                 Sign In
               </Link>
             ) : null}
