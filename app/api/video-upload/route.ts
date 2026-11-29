@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     const result = await new Promise<UploadApiResponse>((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
         {
-          folder: "cloudinary-saas: videos",
+          folder: "cloudinary-saas-videos",
           resource_type: "video",
           transformation: [
             {

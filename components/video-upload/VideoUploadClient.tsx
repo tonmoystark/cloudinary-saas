@@ -174,6 +174,7 @@ export default function VideoUploadClient() {
             <legend className="fieldset-legend">Title *</legend>
             <input
               type="text"
+              name="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Enter a title for your video"
@@ -187,6 +188,7 @@ export default function VideoUploadClient() {
             <legend className="fieldset-legend">Description</legend>
             <textarea
               value={description}
+              name="description"
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Add an optional description..."
               disabled={isUploading}
@@ -201,6 +203,7 @@ export default function VideoUploadClient() {
             </legend>
             <input
               ref={fileInputRef}
+              name="file"
               type="file"
               accept="video/*"
               onChange={handleFileChange}
