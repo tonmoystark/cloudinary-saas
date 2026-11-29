@@ -22,7 +22,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/home", label: "Home", icon: LayoutDashboard },
+  { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/social-share", label: "Social Share", icon: Share2 },
   { href: "/video-upload", label: "Video Upload", icon: Upload },
 ];
@@ -66,7 +66,7 @@ export default function AppSidebar({
 
           <div className="flex-1">
             <Link
-              href="/home"
+              href="/"
               className="btn btn-ghost text-lg font-bold tracking-tight lg:hidden"
             >
               Cloudinary SaaS
@@ -74,12 +74,7 @@ export default function AppSidebar({
           </div>
 
           <div className="flex flex-none items-center gap-3">
-            <label
-              className="flex cursor-pointer items-center gap-2 text-xs text-base-content/70"
-              title="Toggle theme"
-            >
-              <Theme />
-            </label>
+            <Theme />
 
             {isLoaded && user ? (
               <div className="flex items-center gap-3">
@@ -89,7 +84,10 @@ export default function AppSidebar({
                 <UserButton />
               </div>
             ) : isLoaded ? (
-              <Link href="/sign-in" className="btn btn-primary btn-sm">
+              <Link
+                href="https://willing-chipmunk-571.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3000%2Fsocial-share"
+                className="btn btn-primary btn-sm"
+              >
                 Sign In
               </Link>
             ) : null}
@@ -114,7 +112,7 @@ export default function AppSidebar({
               <Cloud className="h-5 w-5" />
             </div>
             <Link
-              href="/home"
+              href="/"
               onClick={() => setSidebarOpen(false)}
               className="text-lg font-bold tracking-tight"
             >
@@ -127,7 +125,9 @@ export default function AppSidebar({
             <ul className="menu w-full gap-1.5 p-0">
               {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
                 const isActive =
-                  pathname === href || pathname.startsWith(`${href}/`);
+                  href === "/"
+                    ? pathname === "/"
+                    : pathname === href || pathname.startsWith(`${href}/`);
 
                 return (
                   <li key={href}>
@@ -155,7 +155,7 @@ export default function AppSidebar({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="btn btn-outline btn-error btn-sm w-full gap-2"
+                className="btn btn-sm w-full gap-2 border border-red-600/35 bg-red-600/10 text-red-700 hover:border-red-600 hover:bg-red-600 hover:text-white in-data-[theme=forest]:border-error/60 in-data-[theme=forest]:bg-error/10 in-data-[theme=forest]:text-error in-data-[theme=forest]:hover:border-error in-data-[theme=forest]:hover:bg-error in-data-[theme=forest]:hover:text-error-content"
               >
                 <LogOut className="h-4 w-4" />
                 Sign Out

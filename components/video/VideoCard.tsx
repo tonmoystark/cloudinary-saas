@@ -14,6 +14,7 @@ interface VideoCardProps {
 
 const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [useFallbackPreview, setUseFallbackPreview] = useState<boolean>(false);
   const [previewError, setPreviewError] = useState<boolean>(false);
 
   const getThumbnailUrl = useCallback((publicId: string) => {
@@ -43,9 +44,20 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
       src: publicId,
       width: 400,
       height: 225,
-      rawTransformations: ["e_preview:duration_15:max_seg_9:min_seg_1"],
+      rawTransformations: ["e_preview:duration_15:max_seg_9:min_seg_dur_1"],
       crop: "fill",
-      gravity: "auto",
+      format: "mp4",
+      quality: "auto",
+      assetType: "video",
+    });
+  }, []);
+
+  const getFallbackPreviewUrl = useCallback((publicId: string) => {
+    return getCldVideoUrl({
+      src: publicId,
+      width: 400,
+      height: 225,
+      crop: "fill",
       format: "mp4",
       quality: "auto",
       assetType: "video",
@@ -83,7 +95,11 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
       : 0;
 
   const handlePreviewError = () => {
-    setPreviewError(true);
+    if (!useFallbackPreview) {
+      setUseFallbackPreview(true);
+    } else {
+      setPreviewError(true);
+    }
   };
 
   return (
@@ -91,6 +107,7 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
       className="card bg-base-100 border border-base-300 shadow-xl transition-all duration-300 hover:shadow-2xl overflow-hidden"
       onMouseEnter={() => {
         setPreviewError(false);
+        setUseFallbackPreview(false);
         setIsHovered(true);
       }}
       onMouseLeave={() => setIsHovered(false)}
@@ -105,7 +122,12 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
             </div>
           ) : (
             <video
-              src={getPreviewUrl(video.publicId)}
+              key={useFallbackPreview ? "fallback" : "preview"}
+              src={
+                useFallbackPreview
+                  ? getFallbackPreviewUrl(video.publicId)
+                  : getPreviewUrl(video.publicId)
+              }
               autoPlay
               muted
               loop

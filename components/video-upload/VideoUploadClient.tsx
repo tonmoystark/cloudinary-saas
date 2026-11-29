@@ -95,7 +95,7 @@ export default function VideoUploadClient() {
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
         }
-        router.push("/home");
+        router.push("/");
       },
       onError: () => {
         setUploadProgress(0);
