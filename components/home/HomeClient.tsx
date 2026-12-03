@@ -2,9 +2,10 @@
 
 import type { Video } from "@/app/generated/prisma/client";
 import VideoCard from "@/components/video/VideoCard";
+import { useUser } from "@clerk/nextjs";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { Film, RefreshCw, Upload } from "lucide-react";
+import { ArrowRight, Film, Lock, RefreshCw, Share2, Upload } from "lucide-react";
 import Link from "next/link";
 import React, { useCallback, useState } from "react";
 
@@ -15,6 +16,7 @@ interface VideosResponse {
 
 export default function HomeClient() {
   const [downloadError, setDownloadError] = useState<string | null>(null);
+  const { isSignedIn, isLoaded } = useUser();
 
   const {
     data: videos = [],
@@ -67,6 +69,65 @@ export default function HomeClient() {
 
   return (
     <div className="container mx-auto max-w-6xl space-y-6">
+      {/* Mobile-only Social Share Feature Section */}
+      <section
+        aria-label="Social Share"
+        className="card border border-base-300 bg-base-200 shadow-sm lg:hidden"
+      >
+        <div className="card-body gap-3 p-4">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+              <Share2 className="h-5 w-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-base font-bold tracking-tight">
+                Social Share Image Creator
+              </h2>
+              <p className="mt-0.5 text-xs text-base-content/70">
+                Resize and smart-crop images for Instagram, X, YouTube,
+                LinkedIn, or custom aspect ratios with Cloudinary.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <span className="badge badge-outline badge-xs">1:1 Square</span>
+            <span className="badge badge-outline badge-xs">4:5 Portrait</span>
+            <span className="badge badge-outline badge-xs">9:16 Story</span>
+            <span className="badge badge-outline badge-xs">16:9 Banner</span>
+            <span className="badge badge-outline badge-xs">Custom Size</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            {!isLoaded ? (
+              <div className="skeleton h-8 w-full" />
+            ) : isSignedIn ? (
+              <Link
+                href="/social-share"
+                className="btn btn-primary btn-sm w-full gap-2"
+              >
+                Open Social Share
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : (
+              <div className="flex w-full flex-col gap-2">
+                <p className="flex items-center gap-1.5 text-xs text-base-content/70">
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                  Sign in required to upload and transform images.
+                </p>
+                <Link
+                  href="/sign-in?redirect_url=/social-share"
+                  className="btn btn-primary btn-sm w-full gap-2"
+                >
+                  <Lock className="h-4 w-4" />
+                  Sign In to Use Social Share
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
